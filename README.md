@@ -1,4 +1,4 @@
-# Harshitha Venkatesh — Portfolio
+# Harshitha Venkatesh - Portfolio
 
 Personal portfolio site for Harshitha Venkatesh, Data Scientist. Built with React, TypeScript and Vite.
 
