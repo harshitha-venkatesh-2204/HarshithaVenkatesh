@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-label="Decoding Attention in MinDALL-E cover">
+  <defs>
+    <linearGradient id="md-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4a5568"/>
+      <stop offset="0.5" stop-color="#3b4557"/>
+      <stop offset="1" stop-color="#282d38"/>
+    </linearGradient>
+    <linearGradient id="md-img" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8fae9b"/>
+      <stop offset="1" stop-color="#b3bccc"/>
+    </linearGradient>
+    <filter id="md-blur" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="34"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="450" fill="url(#md-bg)"/>
+  <circle cx="700" cy="60" r="150" fill="#7c8aa3" opacity="0.16" filter="url(#md-blur)"/>
+  <circle cx="90" cy="410" r="160" fill="#64748b" opacity="0.24" filter="url(#md-blur)"/>
+
+  <!-- label -->
+  <text x="60" y="92" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="15" letter-spacing="4" font-weight="700" fill="#aab3c4">INTERPRETABILITY · RESEARCH</text>
+
+  <!-- title -->
+  <text x="58" y="186" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="80" font-weight="800" fill="#f4f6f9" letter-spacing="-2">MinDALL·E</text>
+  <text x="62" y="226" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="21" font-weight="500" fill="#cbd2dc">Decoding attention in a text-to-image transformer</text>
+
+  <!-- prompt token -> attention grid -> image -->
+  <g transform="translate(60,278)">
+    <rect width="150" height="46" rx="10" fill="#ffffff" fill-opacity="0.1" stroke="#ffffff" stroke-opacity="0.28"/>
+    <text x="20" y="30" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#f4f6f9">"a red fox"</text>
+  </g>
+
+  <!-- arrow -->
+  <path d="M222 301 h44" stroke="#aab3c4" stroke-width="3" stroke-linecap="round"/>
+  <path d="M262 294 l10 7 l-10 7" fill="none" stroke="#aab3c4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- attention heatmap grid 6x4 -->
+  <g transform="translate(288,270)">
+    <g>
+      <rect x="0"   y="0"  width="26" height="26" rx="4" fill="#8fae9b" fill-opacity="0.85"/>
+      <rect x="30"  y="0"  width="26" height="26" rx="4" fill="#8fae9b" fill-opacity="0.35"/>
+      <rect x="60"  y="0"  width="26" height="26" rx="4" fill="#9aa7bd" fill-opacity="0.5"/>
+      <rect x="90"  y="0"  width="26" height="26" rx="4" fill="#9aa7bd" fill-opacity="0.9"/>
+      <rect x="120" y="0"  width="26" height="26" rx="4" fill="#8fae9b" fill-opacity="0.25"/>
+      <rect x="150" y="0"  width="26" height="26" rx="4" fill="#9aa7bd" fill-opacity="0.6"/>
+    </g>
+    <g transform="translate(0,30)">
+      <rect x="0"   y="0"  width="26" height="26" rx="4" fill="#9aa7bd" fill-opacity="0.45"/>
+      <rect x="30"  y="0"  width="26" height="26" rx="4" fill="#8fae9b" fill-opacity="0.9"/>
+      <rect x="60"  y="0"  width="26" height="26" rx="4" fill="#8fae9b" fill-opacity="0.3"/>
+      <rect x="90"  y="0"  width="26" height="26" rx="4" fill="#9aa7bd" fill-opacity="0.75"/>
+      <rect x="120" y="0"  width="26" height="26" rx="4" fill="#9aa7bd" fill-opacity="0.4"/>
+      <rect x="150" y="0"  width="26" height="26" rx="4" fill="#8fae9b" fill-opacity="0.55"/>
+    </g>
+    <g transform="translate(0,60)">
+      <rect x="0"   y="0"  width="26" height="26" rx="4" fill="#8fae9b" fill-opacity="0.4"/>
+      <rect x="30"  y="0"  width="26" height="26" rx="4" fill="#9aa7bd" fill-opacity="0.6"/>
+      <rect x="60"  y="0"  width="26" height="26" rx="4" fill="#9aa7bd" fill-opacity="0.9"/>
+      <rect x="90"  y="0"  width="26" height="26" rx="4" fill="#8fae9b" fill-opacity="0.5"/>
+      <rect x="120" y="0"  width="26" height="26" rx="4" fill="#8fae9b" fill-opacity="0.85"/>
+      <rect x="150" y="0"  width="26" height="26" rx="4" fill="#9aa7bd" fill-opacity="0.35"/>
+    </g>
+  </g>
+
+  <!-- arrow -->
+  <path d="M480 301 h44" stroke="#aab3c4" stroke-width="3" stroke-linecap="round"/>
+  <path d="M520 294 l10 7 l-10 7" fill="none" stroke="#aab3c4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- generated image tile -->
+  <g transform="translate(544,262)">
+    <rect width="86" height="86" rx="14" fill="url(#md-img)"/>
+    <circle cx="30" cy="34" r="13" fill="#ffffff" fill-opacity="0.8"/>
+    <path d="M8 76 l22 -26 l16 15 l14 -18 l18 21 v8 z" fill="#ffffff" fill-opacity="0.62"/>
+  </g>
+</svg>
