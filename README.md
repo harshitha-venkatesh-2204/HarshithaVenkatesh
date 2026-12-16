@@ -1,6 +1,10 @@
+<p><a href="https://github.com/harshitha-venkatesh-2204"><img src="https://raw.githubusercontent.com/harshitha-venkatesh-2204/harshitha-venkatesh-2204/main/assets/strip.svg" width="100%" alt="Harshitha Venkatesh"></a></p>
+
 # Harshitha Venkatesh - Portfolio
 
-Personal portfolio site for Harshitha Venkatesh, Data Scientist. Built with React, TypeScript and Vite.
+<p><img src="https://img.shields.io/badge/Site-cfc8e3?style=flat-square" alt="Site"> <img src="https://img.shields.io/badge/TypeScript-f4e4a6?style=flat-square" alt="TypeScript"> <img src="https://img.shields.io/badge/React-bfe3cb?style=flat-square" alt="React"> <img src="https://img.shields.io/badge/Vite-efc6d8?style=flat-square" alt="Vite"></p>
+
+Personal portfolio site for Harshitha Venkatesh. Built with React, TypeScript and Vite.
 
 ## Run locally
 
@@ -54,3 +58,7 @@ Pushing to `master`/`main` runs `.github/workflows/deploy.yml`, which lints, bui
 and publishes `dist/` to GitHub Pages. In the repository settings, set
 **Pages → Source** to **GitHub Actions**. The base path is set automatically
 from the repository name.
+
+---
+
+<sub>Part of <a href="https://github.com/harshitha-venkatesh-2204">Harshitha Venkatesh's work on GitHub</a>.</sub>
