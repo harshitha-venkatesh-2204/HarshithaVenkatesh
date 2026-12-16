@@ -509,9 +509,6 @@ const AwwwardsSite: React.FC = () => {
                   height={970}
                 />
               </div>
-              <div className="aw-portrait-badge">
-                <span className="dot" /> Open to opportunities
-              </div>
             </div>
           </div>
         </section>
