@@ -168,7 +168,8 @@ export const profile = {
   /* Drop a PDF into public/assets/ and set e.g. asset("Harshitha_Venkatesh_Resume.pdf")
      to show a "Résumé" button in the hero and contact sections. */
   resume: "",
-  location: "Bengaluru, India",
+  /* Matches the LinkedIn profile location. */
+  location: "United States",
   years: String(years),
   /* Same photo as the GitHub profile avatar. */
   portrait: asset("portrait.jpg"),
@@ -608,9 +609,8 @@ const ISSUER_LOGOS: Record<string, string> = {
   "DeepLearning.AI": asset("history/deeplearning.png"),
 };
 
-/* LinkedIn's list and order, with the beginner courses left off. Still missing:
-   "Natural Language Processing in Microsoft Azure" (needs its year and
-   credential URL). Only the first FEATURED_CERTS are shown until expanded. */
+/* LinkedIn's list and order, with the beginner courses left off. Only the
+   first FEATURED_CERTS are shown until expanded. */
 export const FEATURED_CERTS = 8;
 
 export const certifications: Certification[] = (
