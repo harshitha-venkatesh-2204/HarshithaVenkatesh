@@ -2,55 +2,85 @@
    GitHub Pages sub-path like "/HarshithaVenkatesh/". */
 const asset = (path: string) => `${import.meta.env.BASE_URL}assets/${path}`;
 
+const GH = "https://github.com/harshitha-venkatesh-2204";
+
 export interface ExperienceItem {
   company: string;
   role: string;
   duration: string;
-  location: string;
+  location?: string;
   logo: string;
-  kind?: "Research" | "Industry";
+  kind?: "Research" | "Industry" | "Teaching";
   points: string[];
 }
 
-/* Ordered most-recent start first. */
+/* Same order as LinkedIn: independent research first, then Catalyst, then
+   the rest newest first. Wording follows the LinkedIn profile. */
 export const experiences: ExperienceItem[] = [
   {
-    company: "Catalyst Brands (JCPenney)",
-    role: "Data Scientist",
-    duration: "Apr 2026 - Present",
-    location: "Bengaluru, India",
-    logo: asset("history/catalyst.png"),
-    kind: "Industry",
-    points: [
-      "Lead two R&D initiatives: an LLM-generated insights prototype on Amazon Bedrock that turns weekly store-performance data into store, district, region, and executive summaries, and a store-grade optimization pilot for Store x Department-Class inventory grades.",
-      "Measure the business impact of size-curve changes across portfolio brands with difference-in-differences causal analysis, and build dashboards that convert results into inventory-allocation recommendations for merchandising leadership.",
-      "Build an internal RAG assistant on Amazon Bedrock that connects enterprise documents through vector search to LLM responses, plus a gamified GenAI learning tool that pairs prompt challenges with automated feedback to support enterprise AI adoption.",
-    ],
-  },
-  {
-    company: "Applied ML & NLP Research",
+    company: "Independent Research",
     role: "Independent Researcher",
     duration: "Sep 2025 - Present",
     location: "Remote",
     logo: "",
     kind: "Research",
     points: [
-      "NumGate, Number Faithfulness in LLM-Written Business Notes: built an open, reproducible harness that measures unsupported numbers and wrong entity, metric, or period bindings in LLM-written executive notes, using 60 weekly report tables from UCI Online Retail II, four generation strategies, and a two-level automatic gate with bootstrap confidence intervals (manuscript in preparation).",
-      "In a Claude Opus pilot (48 notes, 1,625 checked numbers), direct writing left only 0.6% of numbers unsupported; showed the first gate overstated errors ~16x and still raised false alarms on 6.2% of correct numbers, evidence that checker accuracy, not model accuracy, dominates measurement at low error rates.",
-      "Architected an offline biomedical QA RAG pipeline grounding LLM answers in a curated corpus with PubMedBERT embeddings and cosine top-k retrieval (evaluated with ROUGE and BERTScore), and analyzed attention behavior in the MinDALL-E text-to-image transformer.",
+      "NumGate: an open tool that checks every number in a business note written by an LLM against its source table, first whether the number is in the table at all, then whether it is tied to the right entity, metric and period. In 1,440 notes from Claude Opus 5, Sonnet 5 and Haiku 4.5, confirmed error rates were at least 0.05% to 0.47% of checked numbers. The checker turned out to be the noisier instrument: its first version overstated the error rate by about 16 times. Its blind review ran on Claude agents: two reviewers worked independently and a third settled disagreements.",
+      "grounded-or-not: labels each claim in an AI answer as supported, partial, unsupported or contradicted against a policy document. Python standard library only, with no models and no paid APIs.",
+      "claude-skills: small Claude skills, each shipped with the example it was tested on, starting with number-gate and eval-compare.",
+      "Biomedical question answering: an offline RAG pipeline that grounds answers in a curated set of biomedical PDFs using PubMedBERT retrieval, evaluated on 80 hand-verified questions, 20 of them out of scope.",
+      "ppad-self-low: a proof that PPAD with a PPAD oracle is still PPAD, with the combinatorial core checked in Lean 4. No outside expert has reviewed it yet.",
+    ],
+  },
+  {
+    company: "Catalyst Brands",
+    role: "Analyst - Data Science and AI",
+    duration: "Apr 2026 - Present",
+    logo: asset("history/catalyst.png"),
+    kind: "Industry",
+    points: [
+      "An automated size allocation tool: measured its first season impact with a difference-in-differences study and built its performance review dashboard.",
+      "Store grade optimizer: a Python and FastAPI app that recommends inventory grade changes and shows the peer evidence behind each one, so a person approves or rejects every change. In use today.",
+      "Price optimizer: building a weekly engine that turns demand and price elasticity forecasts into recommended discount rates for promotions, markdowns and clearance, using mixed integer programming.",
+    ],
+  },
+  {
+    company: "University of Pittsburgh",
+    role: "Visiting Scholar",
+    duration: "Feb 2025 - Feb 2026",
+    logo: asset("history/pitt.png"),
+    kind: "Research",
+    points: [
+      "Studied reinforcement learning for neural architecture search (NAS), where an RL agent searches for network designs instead of an engineer designing them by hand.",
+      "Built a lightweight BERT model, a smaller BERT that needs less memory and compute to run.",
+      "Worked on a project analyzing attention in minDALL-E, a transformer that generates images from text, to explain how a text prompt shapes the image it produces.",
     ],
   },
   {
     company: "Outlier AI",
-    role: "AI Engineer",
-    duration: "Jun 2025 - Feb 2026",
+    role: "AI Engineer (Contract)",
+    duration: "Dec 2024 - Feb 2026",
     location: "Remote",
     logo: asset("history/outlier.jpeg"),
     kind: "Industry",
     points: [
-      "Benchmarked GPT-4, Claude Opus, and Gemini against task-specific scoring rubrics, transforming underspecified seed prompts into structured, constraint-compliant inputs to identify the most accurate generation per query.",
-      "Diagnosed systematic LLM failure modes (hallucination, instruction drift, and formatting violations) and designed prompt-level mitigations that improved output reliability for production release.",
-      "Built responsive React, TypeScript, and Next.js interfaces exposing evaluation pipelines and model comparisons, tightening the human-in-the-loop prompt-iteration cycle.",
+      "Scored outputs from GPT-4, Claude Opus and Gemini against task rubrics and picked the most accurate answer for each query.",
+      "Rewrote vague seed prompts into structured inputs that met every stated constraint.",
+      "Found recurring failure modes (hallucination, instruction drift, formatting errors) and wrote prompt-level fixes for them.",
+      "Built React, TypeScript and Next.js interfaces for viewing evaluation runs and comparing model outputs.",
+    ],
+  },
+  {
+    company: "University of Pittsburgh",
+    role: "Teaching Assistant",
+    duration: "Aug 2024 - Dec 2024",
+    location: "Pittsburgh, PA",
+    logo: asset("history/pitt.png"),
+    kind: "Teaching",
+    points: [
+      "Teaching assistant for CS 0447, Computer Organization and Assembly Language.",
+      "Graded MIPS assembly labs for 60+ students.",
+      "Analyzed grade distributions to calibrate the grading rubrics.",
     ],
   },
   {
@@ -61,22 +91,26 @@ export const experiences: ExperienceItem[] = [
     logo: asset("history/pathVU.jpeg"),
     kind: "Research",
     points: [
-      "Processed large-scale 3D LiDAR point clouds in Python, extracting geospatial coordinates and per-segment slope gradients to generate ADA-aligned urban accessibility metrics.",
-      "Trained a PointNet model with transfer learning for five-class slope categorization on raw point-cloud data, defining per-class precision, recall, and F1 and conducting failure-mode analysis.",
-      "Built automated geometric detection of non-compliant ramp gradients across kilometers of sidewalk data, replacing manual surveys, and co-authored a research report for infrastructure stakeholders.",
+      "Research internship funded by the Pennsylvania Robotics and Technology Fellowship ($2,000).",
+      "Processed 3D LiDAR point clouds in Python, CloudCompare and ArcGIS into geospatial coordinates and slope gradients for ADA compliance checks.",
+      "Trained a PointNet model with transfer learning to sort slopes into five classes, with per-class precision, recall and F1 and a failure mode analysis.",
+      "Automated detection of noncompliant ramp gradients across kilometers of sidewalk data, replacing manual surveys, and coauthored a research report for infrastructure stakeholders.",
     ],
   },
   {
     company: "Accenture",
-    role: "Data and Business Intelligence Engineer",
+    role: "Software Engineer, Big Data Analytics and AI",
     duration: "Jul 2021 - Jul 2023",
     location: "Bengaluru, India",
     logo: asset("history/accenture.jpg"),
     kind: "Industry",
     points: [
-      "Designed scalable Python and SQL ETL pipelines for business-critical banking dashboards, restructuring ingestion workflows to cut end-to-end processing time for financial-operations stakeholders.",
-      "Operated AWS S3 and RDS infrastructure for secure, high-availability storage of operational and financial datasets while enforcing data-quality, lineage, and governance controls.",
-      "Built interactive React and Node.js dashboards on JSON-based KPIs and ran A/B tests on UI variants via statistical hypothesis testing; earned early promotion within the first year.",
+      "Joined as Associate Software Engineer on banking data pipelines and dashboards, and earned an early promotion to Software Engineer.",
+      "Built Python and SQL ETL pipelines for banking dashboards and restructured ingestion to cut processing time.",
+      "Designed and optimized 100+ KPIs defined in JSON in AWS-hosted databases.",
+      "Ran AWS S3 and RDS storage for operational and financial data, with data quality and governance controls.",
+      "Built React, Node.js and D3.js dashboards for financial operations and A/B tested interface variants with hypothesis tests.",
+      "Managed user access control for security compliance.",
     ],
   },
   {
@@ -87,7 +121,8 @@ export const experiences: ExperienceItem[] = [
     logo: asset("history/capgemini.png"),
     kind: "Industry",
     points: [
-      "Designed relational database schemas for banking systems covering customer, account, and transaction data, and developed RESTful APIs for account management, fund transfers, and loan-processing workflows.",
+      "Designed relational database schemas for banking systems covering customer, account and transaction data.",
+      "Wrote SQL queries and stored procedures and built REST APIs for account management, fund transfers and loans in .NET.",
     ],
   },
 ];
@@ -126,30 +161,35 @@ export const profile = {
   name: "Harshitha Venkatesh",
   first: "Harshitha",
   last: "Venkatesh",
-  title: "Data Scientist",
+  title: "AI Engineer",
   email: "harshita.venkatesh01@gmail.com",
   linkedin: "https://www.linkedin.com/in/harshitha-venkatesh",
-  github: "https://github.com/harshitha-venkatesh-2204",
+  github: GH,
   /* Drop a PDF into public/assets/ and set e.g. asset("Harshitha_Venkatesh_Resume.pdf")
      to show a "Résumé" button in the hero and contact sections. */
   resume: "",
   location: "Bengaluru, India",
   years: String(years),
-  portrait: asset("portrait.webp"),
+  /* Same photo as the GitHub profile avatar. */
+  portrait: asset("portrait.jpg"),
+  /* From the LinkedIn About section. */
   about: [
-    `I'm a data scientist and applied ML researcher with about ${years} years across industry and research: causal analysis and GenAI tools at Catalyst Brands today, LLM evaluation at Outlier AI, applied ML research on accessibility at PathVu, and BI pipelines for banking operations at Accenture.`,
-    "Alongside that, I run independent research on the trustworthiness of large language models, most recently NumGate, an open harness for measuring number faithfulness in LLM-written business notes, plus retrieval-grounded question answering for high-stakes domains like biomedicine.",
-    "My work sits where statistics, machine learning, and engineering meet: designing experiments and causal analyses that answer real business questions, training models on messy real-world data, and shipping LLM applications with retrieval and rigorous evaluation built in.",
+    "A lot of my work is checking model output. At Outlier AI I scored GPT-4, Claude and Gemini outputs against task rubrics and wrote prompt fixes for hallucination and instruction drift. In my own research I build checkers: small programs that take a model's output and its source and say which parts hold up. I also measure the checker, because one that raises false alarms tells you little about the model.",
+    "NumGate, the largest, checks every number in a business note written by an LLM against its source table. Across 1,440 notes from three Claude models, its first version overstated the error rate by about 16 times. The blind review behind those results ran on AI agents: two Claude agents checked the numbers independently, recomputing each one from the table, and a third settled disagreements. Two of these checks are now Claude skills that an AI agent can load and run, each published with the example it was tested on.",
+    "On the building side, I have LLM tools on Amazon Bedrock in use today: a weekly reporting job where every summary passes schema and rule checks and a human review before it goes out, an internal RAG assistant over company documents, and a FastAPI app where people see the evidence behind each recommendation before they approve it.",
+    "Before that, at PathVu, on the Pennsylvania Robotics and Technology Fellowship, I turned LiDAR point clouds into slope measurements, trained a PointNet model to classify slopes, and automated the check for ramps that break ADA rules, which replaced manual surveys. At Accenture I built Python and SQL pipelines and React dashboards for banking operations, and was promoted early.",
+    "I also teach. I was a teaching assistant for Computer Organization and Assembly Language at the University of Pittsburgh, where I did my M.S. in Information Science, and I run sessions on dashboards and prompt engineering at work.",
   ],
   researchInterests:
     "Trustworthy, human-centered machine learning: the faithfulness and evaluation of LLM outputs, retrieval-grounded generation for high-stakes domains such as biomedicine, and AI systems that support health and accessibility. My broader aim is domain-grounded systems whose outputs people can verify and rely on, spanning NLP, HCI, and biomedical informatics.",
   expertise: [
-    "LLM Faithfulness & Evaluation",
+    "AI Agents",
+    "Large Language Models",
+    "Model Evaluation",
     "Retrieval-Augmented Generation",
     "Causal Inference & A/B Testing",
-    "Machine Learning",
-    "Deep Learning",
-    "Data Engineering & BI",
+    "Mathematical Optimization",
+    "Formal Verification (Lean 4)",
   ],
 };
 
@@ -161,111 +201,154 @@ export interface ProjectItem {
   tags: string[];
 }
 
-/* Ordered strongest / most relevant first. */
+/* Ordered strongest / most relevant first; only the first FEATURED_PROJECTS
+   are shown until expanded. */
+export const FEATURED_PROJECTS = 9;
+
 export const projects: ProjectItem[] = [
   {
     name: "NumGate: Number Faithfulness in LLM Notes",
     description:
-      "An open, reproducible harness that measures number faithfulness in LLM-written business notes, flagging unsupported numbers and wrong entity, metric, or period bindings across four generation strategies with a two-level automatic gate and bootstrap confidence intervals. Manuscript in preparation.",
+      "Checks every number in an LLM-written business note against its source table. In a preregistered study of 1,440 notes from Claude Opus 5, Sonnet 5 and Haiku 4.5, confirmed error rates were at least 0.22%, 0.05% and 0.47% of checked numbers, and the gate's own precision was 30.6%. Paper and live dashboard included.",
     image: asset("projects/numgate.svg"),
-    url: "https://github.com/harshitha-venkatesh-2204",
-    tags: ["LLM Evaluation", "Faithfulness", "Python", "Bootstrap CI"],
+    url: `${GH}/NumGate`,
+    tags: ["LLM Evaluation", "Faithfulness", "Python", "Preprint"],
+  },
+  {
+    name: "grounded-or-not: Claim Checker for AI Answers",
+    description:
+      "A deterministic checker for a common support-team failure: an AI assistant answers from a policy document and adds things the policy never says. It splits the answer into claims and labels each one supported, partial, unsupported or contradicted, with the closest policy sentence. Python standard library only.",
+    image: asset("projects/grounded.svg"),
+    url: `${GH}/grounded-or-not`,
+    tags: ["Fact Checking", "Grounding", "Python", "pytest"],
+  },
+  {
+    name: "PPAD Is Self-Low (Lean 4 Proof)",
+    description:
+      "A proof that PPAD with a PPAD oracle is still PPAD: any instance that makes oracle calls is turned into one ordinary instance. The combinatorial core is machine-checked in Lean 4, and the repo includes test suites and the preprint. Not yet reviewed by an outside expert.",
+    image: asset("projects/ppad.svg"),
+    url: `${GH}/ppad-self-low`,
+    tags: ["Complexity Theory", "Lean 4", "Z3", "Formal Verification"],
+  },
+  {
+    name: "claude-skills: Tested Skills for Claude",
+    description:
+      "Small skills for Claude that each do one thing, shipped with the example they were tested on and that test's real output. Includes number-gate, which applies NumGate's number-support rules to any note, and eval-compare, which says whether the gap between two eval runs is real or noise.",
+    image: asset("projects/skills.svg"),
+    url: `${GH}/claude-skills`,
+    tags: ["Claude Skills", "AI Agents", "Python", "Evaluation"],
   },
   {
     name: "Offline Biomedical QA with RAG",
     description:
-      "End-to-end offline RAG system that answers biomedical questions by grounding LLM responses in a curated PDF corpus: PubMedBERT dense embeddings with cosine top-k retrieval in Qdrant and a quantized Meditron-7B generator, evaluated separately on retrieval and generation with ROUGE and BERTScore.",
+      "An offline question answering pipeline that grounds a language model's answers in a curated set of biomedical PDFs, using PubMedBERT dense embeddings with cosine top-k retrieval. Evaluated with ROUGE and BERTScore on 80 hand-verified questions, 20 of them out of scope: raw PubMedBERT embeddings refused none of those until a sentence-trained variant replaced them.",
     image: asset("projects/RAG.webp"),
-    url: "https://github.com/harshitha-venkatesh-2204/Biomedical-Chatbot-using-RAG",
-    tags: ["RAG", "PubMedBERT", "Qdrant", "ROUGE / BERTScore"],
+    url: `${GH}/Biomedical-Chatbot-using-RAG`,
+    tags: ["RAG", "PubMedBERT", "ROUGE / BERTScore", "Evaluation"],
   },
   {
     name: "Breast Cancer Detection with DenseNet121",
     description:
-      "DenseNet121 fine-tuned with transfer learning and class-weighted augmentation for three-class breast-ultrasound diagnosis, reaching 92% validation accuracy with per-class ROC-AUC, sensitivity, and specificity, served behind a Streamlit interface for practitioner exploration.",
+      "DenseNet121, pre-trained on ImageNet and fine-tuned to classify breast ultrasound images as benign, malignant or normal, reaching 92% accuracy on the validation set. A Streamlit app shows the class probabilities for each uploaded image.",
     image: asset("projects/BreastCancer.webp"),
-    url: "https://github.com/harshitha-venkatesh-2204/Breast-Cancer-Detection.git",
+    url: `${GH}/Breast-Cancer-Detection`,
     tags: ["DenseNet121", "Transfer Learning", "Medical Imaging", "Streamlit"],
   },
   {
-    name: "Decoding Attention in MinDALL-E",
+    name: "Decoding Attention in minDALL-E",
     description:
-      "A study of attention behavior in MinDALL-E, a lightweight transformer-based text-to-image model, decoding how attention heads shape generation to make the model's behavior more interpretable. Manuscript in preparation.",
+      "A Visiting Scholar project at the University of Pittsburgh analyzing attention in minDALL-E, a transformer that generates images from text, to explain how a text prompt shapes the image it produces.",
     image: asset("projects/mindalle.svg"),
-    url: "https://github.com/harshitha-venkatesh-2204",
+    url: GH,
     tags: ["Transformers", "Text-to-Image", "Interpretability", "PyTorch"],
   },
   {
     name: "E-Commerce Analytics & Multi-Paradigm Data Modeling",
     description:
-      "A dual-layer OLTP-OLAP architecture with a star schema and an end-to-end ETL pipeline feeding multidimensional decision-support queries, comparing relational, document (NoSQL), and graph (Neo4j) models on query expressiveness, write throughput, and scalability.",
-    image: asset("projects/DBMS.webp"),
-    url: "https://github.com/harshitha-venkatesh-2204/Django-E-Commerce-App-with-Insights-Dashboard.git",
+      "A dual-layer OLTP-OLAP design on a Kaggle e-commerce dataset: an operational database, a star-schema warehouse fed by an ETL pipeline, and decision-support queries, compared across relational, document (NoSQL) and graph (Neo4j) models.",
+    image: asset("projects/AdvDBMS.webp"),
+    url: `${GH}/analyze-ecommerce`,
     tags: ["Star Schema", "ETL", "Neo4j", "SQL / NoSQL"],
+  },
+  {
+    name: "Temperature Change & CO2 Emissions Dashboard",
+    description:
+      "A Plotly Dash app with six charts on CO2 emissions and temperature change across 211 countries from 1980 to 2021: CO2 and temperature over time, two world maps, a Sankey diagram of the ten largest emitters by source, emissions by source, and a correlation heatmap.",
+    image: asset("projects/co2.svg"),
+    url: `${GH}/TemperatureChangeAndCO2Emissions`,
+    tags: ["Plotly Dash", "Python", "Data Visualization", "Climate Data"],
+  },
+  {
+    name: "Emporium: Django Store with Analytics Dashboard",
+    description:
+      "An online handbag store built with Django and SQLite. Customers browse, fill a cart and check out; staff sign in separately to manage orders, customers and products and to see a business analytics dashboard.",
+    image: asset("projects/DBMS.webp"),
+    url: `${GH}/Django-E-Commerce-App-with-Insights-Dashboard`,
+    tags: ["Django", "Python", "SQLite", "Analytics"],
   },
   {
     name: "PPG Data Science Insights using R",
     description:
       "Statistical and machine-learning analysis of PPG paint data in R to find the drivers of product performance and customer preference.",
     image: asset("projects/MLDS.webp"),
-    url: "https://github.com/harshitha-venkatesh-2204/Data-Driven-Insights-for-PPG-Optimizing-Operations-with-Machine-Learning.git",
+    url: `${GH}/Data-Driven-Insights-for-PPG-Optimizing-Operations-with-Machine-Learning`,
     tags: ["R", "Statistics", "Machine Learning", "Tidyverse"],
   },
   {
-    name: "Performance Analytics Dashboard & Data Warehouse",
+    name: "Insights: Performance Analytics Dashboard",
     description:
-      "Automated data-warehousing pipeline feeding an analytics dashboard, streamlining data integration, reporting, and insight delivery.",
-    image: asset("projects/AdvDBMS.webp"),
-    url: "https://github.com/harshitha-venkatesh-2204/Performance-Analytics-Dashboard.git",
-    tags: ["TypeScript", "React", "Python", "PostgreSQL"],
+      "A one-page sales dashboard built with React, ApexCharts and the Tabler UI kit: four headline cards with sparklines above five charts covering sales by category, price against popularity, best and worst sellers, and sales by region.",
+    image: asset("projects/insights.svg"),
+    url: `${GH}/Performance-Analytics-Dashboard`,
+    tags: ["React", "ApexCharts", "Tabler", "JavaScript"],
   },
   {
-    name: "Real Estate Price Prediction",
+    name: "California House Price Prediction",
     description:
-      "Random Forest regression model that predicts housing prices from key property features.",
+      "A notebook that predicts the median house value of California districts, comparing linear regression, a decision tree and a random forest with 10-fold cross-validation, then tuning the random forest with a grid search.",
     image: asset("projects/price_prediction.webp"),
-    url: "https://github.com/harshitha-venkatesh-2204/Real-Estate-Price-Prediction-with-Random-Forest-Regression.git",
-    tags: ["Python", "Scikit-Learn", "Pandas", "Random Forest"],
+    url: `${GH}/house-price-prediction`,
+    tags: ["Python", "Scikit-Learn", "Random Forest", "Regression"],
   },
   {
-    name: "Customer Segmentation with K-Means & PCA",
+    name: "Customer Segmentation with PCA & Clustering",
     description:
-      "Segmented customers with K-Means on PCA-reduced features to surface distinct behavioral groups for targeted retention strategies.",
+      "Sorts 2,212 customers from a marketing campaign dataset into four segments. The features are scaled and reduced to three components with PCA, the elbow method is run with K-Means, and agglomerative clustering assigns the final labels.",
     image: asset("projects/kmeans.webp"),
-    url: "https://github.com/harshitha-venkatesh-2204/Customer-Segmentation-with-K-Means-Clustering-and-PCA.git",
-    tags: ["Python", "Scikit-Learn", "PCA", "K-Means"],
+    url: `${GH}/customer-segmentation-kmeans-pca`,
+    tags: ["Python", "Scikit-Learn", "PCA", "Agglomerative Clustering"],
   },
   {
     name: "Hadoop Log N-Gram Analysis",
     description:
-      "MapReduce jobs on Hadoop that process large log files into n-gram frequency patterns and usage insights.",
+      "Hadoop in Docker with Python MapReduce jobs that count n-grams and analyze web server logs.",
     image: asset("projects/Hadoop.webp"),
-    url: "https://github.com/harshitha-venkatesh-2204/Hadoop-Log-N-Gram-Analysis.git",
-    tags: ["Hadoop", "MapReduce", "Big Data", "Python"],
+    url: `${GH}/Hadoop-Log-N-Gram-Analysis`,
+    tags: ["Hadoop", "MapReduce", "Docker", "Python"],
   },
   {
     name: "Verifiable Cassandra Blockchain",
     description:
-      "Blockchain layer over Cassandra for tamper-evident, verifiable, distributed data storage.",
+      "Verifies Cassandra query results using Merkle trees and the Ethereum blockchain.",
     image: asset("projects/blockchain.webp"),
-    url: "https://github.com/harshitha-venkatesh-2204/Verifiable-Cassandra-Blockchain.git",
-    tags: ["Python", "Distributed Systems", "Cassandra", "Blockchain"],
+    url: `${GH}/Verifiable-Cassandra-Blockchain`,
+    tags: ["Python", "Cassandra", "Merkle Trees", "Ethereum"],
   },
   {
-    name: "Netflix Analytics Dashboard (Tableau)",
+    name: "Netflix Catalogue Dashboard (Tableau)",
     description:
-      "Interactive Tableau dashboard exploring Netflix viewing trends, genre preferences, and content patterns.",
+      "A Tableau dashboard of the Netflix catalogue: titles by country on a map, the rating distribution, the movie and TV show split, top genres, titles added per year, and a per-title lookup.",
     image: asset("projects/NetflixDashboard.webp"),
-    url: "https://github.com/harshitha-venkatesh-2204/Tableau",
-    tags: ["Tableau", "Data Analytics", "Data Visualization", "ETL"],
+    url: `${GH}/netflix-tableau-dashboard`,
+    tags: ["Tableau", "Data Visualization", "Dashboards", "Maps"],
   },
   {
-    name: "Sales Analytics Dashboard (Power BI)",
+    name: "UK Road Accident Dashboard (Power BI)",
     description:
-      "Interactive Power BI dashboards with DAX measures for sales, KPIs, and customer behavior reporting.",
+      "A one-page Power BI report on UK road accident casualties comparing 2022 with 2021: headline cards with year-over-year change, casualties by vehicle and road type, urban and rural and day and night splits, a casualty map, and road surface and weather filters.",
     image: asset("projects/PowerBI.webp"),
-    url: "https://github.com/harshitha-venkatesh-2204/Analytics-Dashboard-Using-Power-BI.git",
-    tags: ["Power BI", "ETL", "Data Analytics", "DAX"],
+    url: `${GH}/road-accident-powerbi-dashboard`,
+    tags: ["Power BI", "Data Visualization", "Dashboards", "Maps"],
   },
 ];
 
@@ -301,6 +384,7 @@ export const skillGroups: SkillGroup[] = [
       { name: "Cross-Validation & Bootstrap CIs", level: "Advanced" },
       { name: "Model Evaluation (AUC-ROC, F1)", level: "Advanced" },
       { name: "Unsupervised Learning", level: "Advanced" },
+      { name: "Mathematical Optimization (MIP)", level: "Intermediate" },
     ],
   },
   {
@@ -311,18 +395,28 @@ export const skillGroups: SkillGroup[] = [
       { name: "BERT & Transformers", level: "Advanced" },
       { name: "PyTorch", level: "Intermediate" },
       { name: "TensorFlow / Keras", level: "Intermediate" },
+      { name: "Reinforcement Learning (NAS)", level: "Intermediate" },
     ],
   },
   {
     category: "NLP & Generative AI",
     skills: [
-      { name: "Retrieval-Augmented Generation", level: "Advanced" },
+      { name: "AI Agents", level: "Advanced" },
       { name: "LLM Evaluation & Faithfulness", level: "Advanced" },
+      { name: "Retrieval-Augmented Generation", level: "Advanced" },
+      { name: "Claim Grounding & Fact Checking", level: "Advanced" },
       { name: "Prompt Engineering", level: "Advanced" },
+      { name: "Amazon Bedrock", level: "Advanced" },
       { name: "Dense Embeddings (PubMedBERT)", level: "Advanced" },
-      { name: "Amazon Bedrock", level: "Intermediate" },
-      { name: "LangChain", level: "Intermediate" },
-      { name: "Vector Search (Qdrant)", level: "Intermediate" },
+      { name: "Agent Skills (Claude)", level: "Intermediate" },
+    ],
+  },
+  {
+    category: "Formal Verification",
+    skills: [
+      { name: "Lean 4", level: "Intermediate" },
+      { name: "Z3 (SMT Solver)", level: "Intermediate" },
+      { name: "Computational Complexity", level: "Intermediate" },
     ],
   },
   {
@@ -331,6 +425,8 @@ export const skillGroups: SkillGroup[] = [
       { name: "Pandas & NumPy", level: "Expert" },
       { name: "Scikit-learn", level: "Advanced" },
       { name: "Hugging Face Transformers", level: "Advanced" },
+      { name: "FastAPI", level: "Advanced" },
+      { name: "pytest", level: "Advanced" },
       { name: "Streamlit", level: "Advanced" },
       { name: "Git", level: "Advanced" },
       { name: "OpenCV", level: "Intermediate" },
@@ -343,11 +439,12 @@ export const skillGroups: SkillGroup[] = [
       { name: "ETL & Star-Schema Modeling", level: "Advanced" },
       { name: "PostgreSQL", level: "Advanced" },
       { name: "MySQL", level: "Advanced" },
-      { name: "AWS (S3, RDS, Bedrock)", level: "Intermediate" },
+      { name: "AWS (S3, RDS)", level: "Intermediate" },
       { name: "MongoDB", level: "Intermediate" },
       { name: "Neo4j", level: "Intermediate" },
       { name: "Snowflake", level: "Intermediate" },
       { name: "Hadoop / MapReduce", level: "Intermediate" },
+      { name: "LiDAR & GIS (CloudCompare, ArcGIS)", level: "Intermediate" },
     ],
   },
   {
@@ -356,7 +453,8 @@ export const skillGroups: SkillGroup[] = [
       { name: "Matplotlib & Seaborn", level: "Expert" },
       { name: "Tableau", level: "Advanced" },
       { name: "Power BI", level: "Advanced" },
-      { name: "Plotly", level: "Advanced" },
+      { name: "Plotly & Dash", level: "Advanced" },
+      { name: "D3.js", level: "Intermediate" },
     ],
   },
   {
@@ -366,6 +464,7 @@ export const skillGroups: SkillGroup[] = [
       { name: "Node.js", level: "Intermediate" },
       { name: "Next.js", level: "Intermediate" },
       { name: "Django", level: "Intermediate" },
+      { name: ".NET (REST APIs)", level: "Intermediate" },
     ],
   },
 ];
@@ -389,16 +488,16 @@ export const degrees: Degree[] = [
     university: "University of Pittsburgh",
     location: "Pittsburgh, PA",
     duration: "Aug 2023 - Dec 2024",
-    gpa: "3.646/4.0",
+    gpa: "3.65/4.0",
     logo: asset("history/pitt.png"),
     description:
-      "Focused on machine learning, deep learning, and information systems, with hands-on work building full-stack applications, deploying ML models, and applying AI to real-world problems.",
+      "Focused on machine learning, deep learning, and information systems. Teaching Assistant for CS 0447, Computer Organization and Assembly Language.",
     skills: [
       "Machine Learning",
       "Neural Networks & Deep Learning",
       "Advanced DBMS",
-      "Human Information Processing",
       "Information Visualization",
+      "Human Information Processing",
     ],
   },
   {
@@ -410,7 +509,7 @@ export const degrees: Degree[] = [
     gpa: "8.88/10.0",
     logo: asset("history/REVA.png"),
     description:
-      "Strong foundation in programming, data analysis, and mathematical reasoning applied to engineering problems; published two papers on assistive and robotic systems.",
+      "Published two papers from undergraduate research: a biofeedback glove for stroke rehabilitation (IEEE ICAECC 2020) and SPi-Bot, a gesture-controlled telepresence robot (International Journal of Modern Agriculture, 2021).",
     skills: [
       "OOP using C++",
       "Data Mining",
@@ -437,16 +536,16 @@ export const awards: Award[] = [
     category: "Fellowship",
     logo: asset("history/pitt.png"),
     description:
-      "Competitive $2,000 fellowship funding applied research with PathVu, using LiDAR and computer vision to measure curb ramps and check ADA compliance in public infrastructure.",
+      "$2,000 fellowship that funded my LiDAR research with PathVu on curb ramps and ADA compliance.",
   },
   {
-    name: "Early Promotion for Outstanding Performance",
+    name: "Early Promotion",
     org: "Accenture",
     year: "2022",
     category: "Performance",
     logo: asset("history/accenture.jpg"),
     description:
-      "Promoted within the first year for high-impact delivery on banking data pipelines and BI dashboards.",
+      "Promoted from Associate Software Engineer to Software Engineer ahead of the usual timeline.",
   },
 ];
 
@@ -454,49 +553,43 @@ export interface Publication {
   name: string;
   venue: string;
   year: number;
-  type: "Peer-Reviewed" | "In Preparation";
+  type: "Peer-Reviewed" | "Preprint" | "In Preparation";
   url?: string;
   logo?: string;
   summary: string;
 }
 
-/* Manuscripts in preparation first, then peer-reviewed. */
+/* Matches the LinkedIn Publications section. ppad-self-low stays under
+   Projects until it has an arXiv ID. */
 export const publications: Publication[] = [
   {
     name: "When the Checker Is Noisier Than the Model: Measuring Number Faithfulness in LLM-Written Business Notes",
-    venue: "Preprint in preparation",
+    venue: "Preprint (GitHub), Oct 2026",
     year: 2026,
-    type: "In Preparation",
+    type: "Preprint",
+    url: `${GH}/NumGate/blob/main/paper/numgate.pdf`,
     summary:
-      "Introduces NumGate, an open harness that measures unsupported numbers and mis-bound entities, metrics, and periods in LLM-written executive notes, showing that at low error rates checker accuracy, not model accuracy, dominates measurement.",
-  },
-  {
-    name: "Decoding Attention: Analysing Transformer-Based Text-to-Image Generation with MinDALL-E",
-    venue: "Manuscript in preparation",
-    year: 2026,
-    type: "In Preparation",
-    summary:
-      "Analyzes attention behavior inside MinDALL-E, a lightweight transformer-based text-to-image model, to make how the model composes images from text more interpretable.",
+      "Measures how many numbers in executive notes written by LLMs are wrong, and shows that the checker's own accuracy dominates the result at low error rates. Data, code and an interactive dashboard are public.",
   },
   {
     name: "Biofeedback Glove for Stroke Rehabilitation Therapy",
-    venue: "IEEE International Conference",
+    venue: "IEEE, 2020 Third International Conference on Advances in Electronics, Computers and Communications (ICAECC)",
     year: 2020,
     type: "Peer-Reviewed",
     url: "https://ieeexplore.ieee.org/document/9339524",
     logo: asset("parttime/ieee.png"),
     summary:
-      "A low-cost wearable glove integrating flex sensing and actuated finger support for post-stroke motor recovery, validated through biomechanical data and patient-side usability evaluation.",
+      "A low-cost wearable glove with flex sensing and actuated finger support for motor recovery after stroke.",
   },
   {
     name: "SPi-Bot: A Gesture Controlled Virtual Telepresence Robot",
-    venue: "International Journal of Modern Agriculture",
+    venue: "International Journal of Modern Agriculture, Jun 2021",
     year: 2021,
     type: "Peer-Reviewed",
-    url: "https://www.modern-journals.com/index.php/ijma/article/view/1249",
+    url: "https://web.archive.org/web/20250908060945/https://www.modern-journals.com/index.php/ijma/article/view/1249",
     logo: asset("parttime/Magri.jpeg"),
     summary:
-      "A gesture-controlled telepresence platform combining inertial gesture interpretation, wireless command transmission, and on-board video streaming for low-bandwidth teleoperation.",
+      "A telepresence robot driven by hand gestures, with wireless commands and onboard video streaming.",
   },
 ];
 
@@ -513,11 +606,11 @@ const ISSUER_LOGOS: Record<string, string> = {
   Microsoft: asset("history/microsoft.png"),
   Meta: asset("history/meta.png"),
   "DeepLearning.AI": asset("history/deeplearning.png"),
-  "University of Colorado Boulder": asset("history/colorado.png"),
-  "University of Michigan": asset("history/Michigan.png"),
 };
 
-/* Ordered by relevance; only the first FEATURED_CERTS are shown until expanded. */
+/* LinkedIn's list and order, with the beginner courses left off. Still missing:
+   "Natural Language Processing in Microsoft Azure" (needs its year and
+   credential URL). Only the first FEATURED_CERTS are shown until expanded. */
 export const FEATURED_CERTS = 8;
 
 export const certifications: Certification[] = (
@@ -530,25 +623,18 @@ export const certifications: Certification[] = (
       url: "https://www.coursera.org/account/accomplishments/specialization/GSNY7C5KUW6P",
     },
     {
-      name: "Neural Networks and Deep Learning",
-      issuer: "DeepLearning.AI",
-      year: "2024",
-      category: "ML/AI",
-      url: "https://www.coursera.org/account/accomplishments/verify/X3YW4FMXU2GP",
-    },
-    {
-      name: "Convolutional Neural Networks",
-      issuer: "DeepLearning.AI",
-      year: "2024",
-      category: "ML/AI",
-      url: "https://www.coursera.org/account/accomplishments/verify/DRDL6TRUS7FE",
-    },
-    {
       name: "Sequence Models",
       issuer: "DeepLearning.AI",
       year: "2024",
       category: "ML/AI",
       url: "https://www.coursera.org/account/accomplishments/verify/ZL3BYAL9YPCJ",
+    },
+    {
+      name: "Neural Networks and Deep Learning",
+      issuer: "DeepLearning.AI",
+      year: "2024",
+      category: "ML/AI",
+      url: "https://www.coursera.org/account/accomplishments/verify/X3YW4FMXU2GP",
     },
     {
       name: "Improving Deep Neural Networks: Hyperparameter Tuning, Regularization and Optimization",
@@ -558,11 +644,32 @@ export const certifications: Certification[] = (
       url: "https://www.coursera.org/account/accomplishments/verify/X48269MVSE4K",
     },
     {
+      name: "Convolutional Neural Networks",
+      issuer: "DeepLearning.AI",
+      year: "2024",
+      category: "ML/AI",
+      url: "https://www.coursera.org/account/accomplishments/verify/DRDL6TRUS7FE",
+    },
+    {
+      name: "Artificial Intelligence on Microsoft Azure",
+      issuer: "Microsoft",
+      year: "2024",
+      category: "Cloud",
+      url: "https://www.coursera.org/account/accomplishments/verify/3CMQUXR5Y9WM",
+    },
+    {
       name: "Microsoft Azure Machine Learning",
       issuer: "Microsoft",
       year: "2024",
       category: "Cloud",
       url: "https://www.coursera.org/account/accomplishments/verify/HKC5CCCYNPM8",
+    },
+    {
+      name: "Computer Vision in Microsoft Azure",
+      issuer: "Microsoft",
+      year: "2024",
+      category: "Cloud",
+      url: "https://www.coursera.org/account/accomplishments/verify/KQHTNEUJ8VBF",
     },
     {
       name: "Microsoft Power BI Data Analyst",
@@ -577,48 +684,6 @@ export const certifications: Certification[] = (
       year: "2024",
       category: "Analytics",
       url: "https://www.coursera.org/account/accomplishments/specialization/YQDJ8QB66J7Q",
-    },
-    {
-      name: "Artificial Intelligence on Microsoft Azure",
-      issuer: "Microsoft",
-      year: "2024",
-      category: "Cloud",
-      url: "https://www.coursera.org/account/accomplishments/verify/3CMQUXR5Y9WM",
-    },
-    {
-      name: "Computer Vision in Microsoft Azure",
-      issuer: "Microsoft",
-      year: "2024",
-      category: "Cloud",
-      url: "https://www.coursera.org/account/accomplishments/verify/KQHTNEUJ8VBF",
-    },
-    {
-      name: "Python Packages for Data Science",
-      issuer: "University of Colorado Boulder",
-      year: "2023",
-      category: "Data Science",
-      url: "https://www.coursera.org/account/accomplishments/verify/K2DEUP7KUUN2",
-    },
-    {
-      name: "Introduction to R Programming and Tidyverse",
-      issuer: "University of Colorado Boulder",
-      year: "2024",
-      category: "Programming",
-      url: "https://www.coursera.org/account/accomplishments/verify/8LZYMXQFGABK",
-    },
-    {
-      name: "Python Data Structures",
-      issuer: "University of Michigan",
-      year: "2023",
-      category: "Programming",
-      url: "https://www.coursera.org/account/accomplishments/verify/TLBLTYSJDAE8",
-    },
-    {
-      name: "Programming for Everybody (Getting Started with Python)",
-      issuer: "University of Michigan",
-      year: "2023",
-      category: "Programming",
-      url: "https://www.coursera.org/account/accomplishments/verify/JLG8CQENQRT9",
     },
   ] as Omit<Certification, "logo">[]
 ).map((c) => ({ ...c, logo: ISSUER_LOGOS[c.issuer] }));

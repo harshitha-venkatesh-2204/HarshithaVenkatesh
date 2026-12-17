@@ -1,11 +1,8 @@
-
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-
-html {
-  scroll-behavior: smooth;
-}
+/* Smooth scrolling is set in awwwards.css, which also turns it off for
+   prefers-reduced-motion. A rule here would load later and override that. */

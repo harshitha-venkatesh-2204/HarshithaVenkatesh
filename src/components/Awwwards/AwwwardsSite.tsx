@@ -1,9 +1,11 @@
 import React, { useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import {
   ArrowUpRight,
   BadgeCheck,
   Brain,
   Briefcase,
+  ChevronDown,
   Download,
   FileText,
   FolderGit2,
@@ -31,6 +33,7 @@ import {
   publications,
   certifications,
   FEATURED_CERTS,
+  FEATURED_PROJECTS,
   SKILL_LEVELS,
   type SkillLevel,
 } from "./data";
@@ -168,13 +171,13 @@ function useCursor(
 }
 
 const marqueeWords = [
-  "Machine Learning",
-  "LLMs & RAG",
-  "LLM Faithfulness",
+  "AI Agents",
+  "LLM Evaluation",
+  "Faithfulness Checkers",
+  "RAG",
   "Causal Inference",
-  "Deep Learning",
-  "Data Science",
-  "Analytics & BI",
+  "Optimization",
+  "Formal Verification",
 ];
 
 const SectionHead: React.FC<{
@@ -206,6 +209,36 @@ const AwwwardsSite: React.FC = () => {
   const visibleCerts = showAllCerts
     ? certifications
     : certifications.slice(0, FEATURED_CERTS);
+  const [showAllProjects, setShowAllProjects] = useState(false);
+  /* Experience cards show their first point; the rest open per card. */
+  const [openXp, setOpenXp] = useState<Set<number>>(() => new Set());
+  const toggleXp = (i: number) =>
+    setOpenXp((prev) => {
+      const next = new Set(prev);
+      if (next.has(i)) next.delete(i);
+      else next.add(i);
+      return next;
+    });
+  const visibleProjects = showAllProjects
+    ? projects
+    : projects.slice(0, FEATURED_PROJECTS);
+  const projMoreRef = useRef<HTMLButtonElement>(null);
+  const certMoreRef = useRef<HTMLButtonElement>(null);
+  /* Collapsing a list removes rows above its button, which would jump the
+     page; scroll by the same amount so the button stays where it was. */
+  const toggleKeepingPlace = (
+    btn: HTMLButtonElement | null,
+    collapsing: boolean,
+    flip: () => void
+  ) => {
+    const before = btn ? btn.getBoundingClientRect().top : 0;
+    flushSync(flip);
+    if (collapsing && btn)
+      window.scrollBy({
+        top: btn.getBoundingClientRect().top - before,
+        behavior: "instant",
+      });
+  };
 
   useEffect(() => {
     const onResize = () => {
@@ -222,8 +255,13 @@ const AwwwardsSite: React.FC = () => {
   useScrollSpy(setActive);
   useCursor(dotRef, ringRef);
 
+  /* Scroll to a section and move keyboard focus into it, so the next Tab
+     continues there instead of jumping back to the sidebar or the hero. */
   const goTo = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const el = document.getElementById(id);
+    el?.scrollIntoView({ behavior: reduce ? "instant" : "smooth" });
+    el?.focus({ preventScroll: true });
     setDrawerOpen(false);
   };
 
@@ -354,10 +392,9 @@ const AwwwardsSite: React.FC = () => {
 
           <div className="aw-hero-sub">
             <p className="aw-hero-blurb">
-              Turning <strong>complex data</strong> into decisions that matter:
-              causal analysis, machine learning, and{" "}
-              <strong>trustworthy AI</strong> with retrieval and rigorous
-              evaluation built in.
+              I build <strong>AI tools that people use</strong>, and I check
+              whether what the models write{" "}
+              <strong>matches its source</strong>.
             </p>
             <div className="aw-hero-actions">
               <a
@@ -432,13 +469,13 @@ const AwwwardsSite: React.FC = () => {
         </header>
 
         {/* ===== ABOUT ===== */}
-        <section className="aw-section" id="about">
+        <section className="aw-section" tabIndex={-1} id="about">
           <SectionHead index={sectionIndex("about")} title="About Me" note="Who I am" />
           <div className="aw-about-grid">
             <div data-reveal>
               <p className="aw-about-lede">
-                A <strong>data scientist &amp; ML researcher</strong> who treats
-                every dataset as a story worth telling, and worth verifying.
+                An <strong>AI engineer &amp; independent researcher</strong>{" "}
+                who builds with language models and checks what they write.
               </p>
               {profile.about.map((p) => (
                 <p className="aw-about-body" key={p.slice(0, 24)}>
@@ -505,8 +542,8 @@ const AwwwardsSite: React.FC = () => {
                 <img
                   src={profile.portrait}
                   alt={`Portrait of ${profile.name}`}
-                  width={700}
-                  height={970}
+                  width={460}
+                  height={460}
                 />
               </div>
             </div>
@@ -514,65 +551,115 @@ const AwwwardsSite: React.FC = () => {
         </section>
 
         {/* ===== EXPERIENCE ===== */}
-        <section className="aw-section" id="experience">
+        <section className="aw-section" tabIndex={-1} id="experience">
           <SectionHead
             index={sectionIndex("experience")}
             title="Experience"
             note="Career timeline"
           />
           <div className="aw-xp-list">
-            {experiences.map((xp, i) => (
-              <article
-                className="aw-xp-row"
-                key={`${xp.company}-${xp.role}`}
-                data-reveal
-                style={
-                  { "--d": `${Math.min(i * 0.06, 0.3)}s` } as React.CSSProperties
-                }
-              >
-                <div className="aw-xp-duration">
-                  {xp.duration}
-                  <div className="aw-xp-loc">{xp.location}</div>
-                  {xp.kind && (
-                    <span className={`aw-xp-kind ${xp.kind.toLowerCase()}`}>
-                      {xp.kind}
-                    </span>
-                  )}
-                </div>
-                <div className="aw-xp-id">
-                  {xp.logo ? (
-                    <img
-                      className="aw-logo-img"
-                      src={xp.logo}
-                      alt={xp.company}
-                      loading="lazy"
-                    />
-                  ) : (
-                    <span className="aw-logo-mono" aria-hidden="true">
-                      {xp.company
-                        .split(" ")
-                        .slice(0, 2)
-                        .map((w) => w[0])
-                        .join("")}
-                    </span>
-                  )}
-                  <div>
-                    <h3 className="aw-xp-role">{xp.role}</h3>
-                    <div className="aw-xp-company">{xp.company}</div>
+            {experiences.map((xp, i) => {
+              const open = openXp.has(i);
+              const bodyId = `xp-points-${i}`;
+              const [first, ...rest] = xp.points;
+              return (
+                /* open state lives in data-open, not className: the scroll
+                   reveal adds an "is-in" class that a className rewrite
+                   would wipe, hiding the whole card */
+                <article
+                  className="aw-xp-row"
+                  data-open={open}
+                  key={`${xp.company}-${xp.role}`}
+                  data-reveal
+                  style={
+                    {
+                      "--d": `${Math.min(i * 0.06, 0.3)}s`,
+                    } as React.CSSProperties
+                  }
+                >
+                  <div className="aw-xp-head">
+                    <div className="aw-xp-duration">
+                      {xp.duration}
+                      {xp.location && (
+                        <div className="aw-xp-loc">{xp.location}</div>
+                      )}
+                      {xp.kind && (
+                        <span
+                          className={`aw-xp-kind ${xp.kind.toLowerCase()}`}
+                        >
+                          {xp.kind}
+                        </span>
+                      )}
+                    </div>
+                    <div className="aw-xp-id">
+                      {xp.logo ? (
+                        <img
+                          className="aw-logo-img"
+                          src={xp.logo}
+                          alt={xp.company}
+                          loading="lazy"
+                        />
+                      ) : (
+                        <span className="aw-logo-mono" aria-hidden="true">
+                          {xp.company
+                            .split(" ")
+                            .slice(0, 2)
+                            .map((w) => w[0])
+                            .join("")}
+                        </span>
+                      )}
+                      <div>
+                        <h3 className="aw-xp-role">{xp.role}</h3>
+                        <div className="aw-xp-company">{xp.company}</div>
+                      </div>
+                    </div>
                   </div>
-                </div>
-                <ul className="aw-xp-points">
-                  {xp.points.map((p) => (
-                    <li key={p.slice(0, 32)}>{p}</li>
-                  ))}
-                </ul>
-              </article>
-            ))}
+                  {/* the first point always shows; the rest open on demand */}
+                  <div className="aw-xp-detail">
+                    <ul className="aw-xp-points">
+                      <li>{first}</li>
+                    </ul>
+                    {rest.length > 0 && (
+                      <>
+                        <div className="aw-xp-body" id={bodyId}>
+                          <div className="aw-xp-body-inner">
+                            <ul className="aw-xp-points">
+                              {rest.map((p) => (
+                                <li key={p.slice(0, 32)}>{p}</li>
+                              ))}
+                            </ul>
+                          </div>
+                        </div>
+                        <button
+                          type="button"
+                          className="aw-xp-toggle"
+                          aria-expanded={open}
+                          aria-controls={bodyId}
+                          aria-label={
+                            open
+                              ? `Show less for ${xp.role}`
+                              : `Show ${rest.length} more ${
+                                  rest.length === 1 ? "point" : "points"
+                                } for ${xp.role}`
+                          }
+                          onClick={() => toggleXp(i)}
+                        >
+                          <span>
+                            {open ? "Show less" : `${rest.length} more`}
+                          </span>
+                          <ChevronDown size={16} aria-hidden="true" />
+                        </button>
+                      </>
+                    )}
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </section>
 
         {/* ===== EDUCATION ===== */}
-        <section className="aw-section" id="education">
+        <section className="aw-section" tabIndex={-1} id="education">
           <SectionHead index={sectionIndex("education")} title="Education" note="Academic journey" />
           <div className="aw-edu-grid">
             {degrees.map((d, i) => (
@@ -621,7 +708,7 @@ const AwwwardsSite: React.FC = () => {
         </section>
 
         {/* ===== SKILLS ===== */}
-        <section className="aw-section" id="skills">
+        <section className="aw-section" tabIndex={-1} id="skills">
           <SectionHead index={sectionIndex("skills")} title="Skills" note="The toolbox" />
           <div className="aw-skills-groups">
             {skillGroups.map((g, i) => (
@@ -665,21 +752,21 @@ const AwwwardsSite: React.FC = () => {
         </section>
 
         {/* ===== PROJECTS ===== */}
-        <section className="aw-section" id="projects">
+        <section className="aw-section" tabIndex={-1} id="projects">
           <SectionHead
             index={sectionIndex("projects")}
             title="Projects"
             note={`${projects.length} projects`}
           />
-          <div className="aw-proj-grid">
-            {projects.map((pr, i) => (
+          <div className="aw-proj-grid" id="proj-list">
+            {visibleProjects.map((pr, i) => (
               <a
                 className="aw-proj-card"
                 key={pr.name}
                 href={pr.url}
                 target="_blank"
                 rel="noreferrer"
-                data-reveal
+                data-reveal={i < FEATURED_PROJECTS ? "" : undefined}
                 style={{ "--d": `${(i % 3) * 0.08}s` } as React.CSSProperties}
               >
                 <div className="aw-proj-media">
@@ -703,10 +790,27 @@ const AwwwardsSite: React.FC = () => {
               </a>
             ))}
           </div>
+          {projects.length > FEATURED_PROJECTS && (
+            <button
+              ref={projMoreRef}
+              className="aw-btn aw-btn-ghost aw-certs-more"
+              aria-expanded={showAllProjects}
+              aria-controls="proj-list"
+              onClick={() =>
+                toggleKeepingPlace(projMoreRef.current, showAllProjects, () =>
+                  setShowAllProjects((v) => !v)
+                )
+              }
+            >
+              {showAllProjects
+                ? "Show fewer"
+                : `Show all ${projects.length} projects`}
+            </button>
+          )}
         </section>
 
         {/* ===== AWARDS ===== */}
-        <section className="aw-section" id="awards">
+        <section className="aw-section" tabIndex={-1} id="awards">
           <SectionHead
             index={sectionIndex("awards")}
             title="Awards"
@@ -735,7 +839,7 @@ const AwwwardsSite: React.FC = () => {
         </section>
 
         {/* ===== PUBLICATIONS ===== */}
-        <section className="aw-section" id="publications">
+        <section className="aw-section" tabIndex={-1} id="publications">
           <SectionHead
             index={sectionIndex("publications")}
             title="Publications"
@@ -747,7 +851,11 @@ const AwwwardsSite: React.FC = () => {
                 <div className="aw-recog-head">
                   <span
                     className={`aw-recog-tag ${
-                      p.type === "In Preparation" ? "is-prep" : ""
+                      p.type === "In Preparation"
+                        ? "is-prep"
+                        : p.type === "Preprint"
+                          ? "is-preprint"
+                          : ""
                     }`}
                   >
                     {p.type} · {p.year}
@@ -784,7 +892,7 @@ const AwwwardsSite: React.FC = () => {
         </section>
 
         {/* ===== CERTIFICATIONS ===== */}
-        <section className="aw-section" id="certifications">
+        <section className="aw-section" tabIndex={-1} id="certifications">
           <SectionHead
             index={sectionIndex("certifications")}
             title="Certifications"
@@ -819,10 +927,15 @@ const AwwwardsSite: React.FC = () => {
           </div>
           {certifications.length > FEATURED_CERTS && (
             <button
+              ref={certMoreRef}
               className="aw-btn aw-btn-ghost aw-certs-more"
               aria-expanded={showAllCerts}
               aria-controls="cert-list"
-              onClick={() => setShowAllCerts((v) => !v)}
+              onClick={() =>
+                toggleKeepingPlace(certMoreRef.current, showAllCerts, () =>
+                  setShowAllCerts((v) => !v)
+                )
+              }
             >
               {showAllCerts
                 ? "Show fewer"
@@ -832,7 +945,7 @@ const AwwwardsSite: React.FC = () => {
         </section>
 
         {/* ===== CONTACT ===== */}
-        <section className="aw-section aw-contact" id="contact">
+        <section className="aw-section aw-contact" tabIndex={-1} id="contact">
           <div data-reveal>
             <div className="aw-contact-kicker">
               {sectionIndex("contact")} · Get in touch
@@ -841,8 +954,8 @@ const AwwwardsSite: React.FC = () => {
               <a href={`mailto:${profile.email}`}>Let’s build something</a>
             </h2>
             <p className="aw-contact-sub">
-              Have a dataset with a story to tell, a model that needs shipping,
-              or a team that needs a data scientist? My inbox is open.
+              Have model output that needs checking, an LLM tool that needs
+              shipping, or a team that needs an AI engineer? My inbox is open.
             </p>
             <div className="aw-contact-actions">
               <a
